@@ -1,0 +1,2 @@
+# earth-science
+Ilmu kebumian
