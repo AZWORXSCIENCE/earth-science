@@ -1,0 +1,146 @@
+{
+  "mission": "AZWORXSCIENCE-Mission-07-Earth-Science",
+  "organization": "AZWORXSCIENCE",
+  "founder": "Muhammad Fahrul Azwar",
+  "target_repository": "https://github.com/AZWORXSCIENCE/earth-science",
+  "core_schema_version": "1.1.0",
+  "core_schema_commit": "1c6efa83f4371135c10834d5437e956d53298b07",
+  "release_status": "preliminary_research_draft",
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "version": "0.1.0",
+  "generated_date": "2026-12-17",
+  "delivery_format": "zip_archive",
+  "summary": {
+    "target_concepts": 6,
+    "completed_concepts": 6,
+    "target_files": 53,
+    "delivered_files": 53,
+    "missing_files": [],
+    "incomplete_files": []
+  },
+  "shared_files": [
+    {
+      "path": "AZWORXSCIENCE-EarthScience-Mission07/RESEARCH_SUMMARY.md",
+      "format": "markdown",
+      "status": "complete"
+    },
+    {
+      "path": "AZWORXSCIENCE-EarthScience-Mission07/MANIFEST.json",
+      "format": "json",
+      "status": "complete"
+    },
+    {
+      "path": "AZWORXSCIENCE-EarthScience-Mission07/CONCEPT_DEPENDENCIES.json",
+      "format": "json",
+      "status": "complete"
+    },
+    {
+      "path": "AZWORXSCIENCE-EarthScience-Mission07/SOURCE_REGISTRY.json",
+      "format": "json",
+      "status": "complete"
+    },
+    {
+      "path": "AZWORXSCIENCE-EarthScience-Mission07/REFERENCES.bib",
+      "format": "bibtex",
+      "status": "complete"
+    }
+  ],
+  "concepts": [
+    {
+      "concept_id": "earth-science.geology.earth-structure",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/earth-structure",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "concept_id": "earth-science.geology.minerals-rocks",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/minerals-rocks",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "concept_id": "earth-science.geology.plate-tectonics",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/plate-tectonics",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "concept_id": "earth-science.geology.geologic-processes",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/geologic-processes",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "concept_id": "earth-science.atmosphere.weather-climate",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/weather-climate",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    },
+    {
+      "concept_id": "earth-science.hydrology.earth-systems",
+      "directory": "AZWORXSCIENCE-EarthScience-Mission07/earth-science/concepts/earth-systems",
+      "files": [
+        "concept.json",
+        "theory.md",
+        "learn.id.md",
+        "derivation.md",
+        "examples.py",
+        "test_cases.json",
+        "references.bib",
+        "evidence.md"
+      ],
+      "status": "complete"
+    }
+  ],
+  "governance_notes": [
+    "All materials remain L0 preliminary drafts pending independent human scientific review and formal licensing verification.",
+    "AZWORXSCIENCE/earth-science remains Reserved pending separate founder activation approval.",
+    "Official core/validator.py and repository CI checks have not been executed on extracted files."
+  ]
+}

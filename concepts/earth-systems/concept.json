@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.hydrology.earth-systems",
+  "title": "Hydrology and Earth Systems",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.geology.geologic-processes",
+    "earth-science.atmosphere.weather-climate",
+    "chemistry.quantitative.solution-concentration"
+  ],
+  "learning_objectives": [
+    "Trace water stocks and fluxes across the global hydrological cycle, including evaporation, condensation, precipitation, infiltration, runoff, groundwater aquifers, watersheds, wetlands, oceans, and the cryosphere.",
+    "Apply mass-conservation water balance, watershed volume conversion, steady-state reservoir residence time, and idealized Darcy groundwater flow equations.",
+    "Explain global ocean thermohaline circulation (including AMOC), cryosphere sea-level equivalents, and the coupled global carbon cycle.",
+    "Analyze interactions and feedback loops linking the atmosphere, hydrosphere, geosphere, cryosphere, and biosphere.",
+    "Evaluate conceptual water-resource sustainability and key limitations of simplified lumped hydrological models."
+  ],
+  "assumptions": [
+    "Lumped watershed water balance assumes a well-defined topographic drainage boundary with homogeneous averaged fluxes and negligible unmeasured inter-basin transfers.",
+    "Reservoir residence time tau = V / F assumes a well-mixed reservoir at steady state (inflow equals outflow, constant volume V).",
+    "Idealized Darcy's Law assumes steady, laminar, saturated, incompressible groundwater flow through a homogeneous isotropic porous medium.",
+    "Global carbon budget mass conservation assumes closed planetary accounting where non-zero budget imbalance B_IM reflects observational and model estimation uncertainty."
+  ],
+  "equations": [
+    {
+      "latex": "\\Delta S = P - ET - Q - G_{\\mathrm{net}}",
+      "symbols": [
+        {"symbol": "\\Delta S", "meaning": "change in watershed water storage over the accounting period", "unit": "mm"},
+        {"symbol": "P", "meaning": "area-averaged precipitation input", "unit": "mm"},
+        {"symbol": "ET", "meaning": "area-averaged evapotranspiration output", "unit": "mm"},
+        {"symbol": "Q", "meaning": "surface river runoff depth out of the watershed", "unit": "mm"},
+        {"symbol": "G_{\\mathrm{net}}", "meaning": "net subsurface groundwater outflow across basin boundaries", "unit": "mm"}
+      ]
+    },
+    {
+      "latex": "\\tau = \\frac{V}{F}",
+      "symbols": [
+        {"symbol": "\\tau", "meaning": "mean steady-state reservoir residence time", "unit": "yr"},
+        {"symbol": "V", "meaning": "reservoir water volume", "unit": "km^3"},
+        {"symbol": "F", "meaning": "steady-state volumetric throughput flux", "unit": "km^3 yr^-1"}
+      ]
+    },
+    {
+      "latex": "Q_{\\mathrm{gw}} = K A \\frac{\\Delta h}{\\Delta L}",
+      "symbols": [
+        {"symbol": "Q_{\\mathrm{gw}}", "meaning": "idealized saturated Darcy volumetric groundwater discharge", "unit": "m^3 s^-1"},
+        {"symbol": "K", "meaning": "hydraulic conductivity of the porous aquifer medium", "unit": "m s^-1"},
+        {"symbol": "A", "meaning": "cross-sectional flow area perpendicular to groundwater flow", "unit": "m^2"},
+        {"symbol": "\\Delta h", "meaning": "hydraulic head drop along the flow path", "unit": "m"},
+        {"symbol": "\\Delta L", "meaning": "flow path length", "unit": "m"}
+      ]
+    },
+    {
+      "latex": "B_{\\mathrm{IM}} = \\left(E_{\\mathrm{FOS}} + E_{\\mathrm{LUC}}\\right) - \\left(G_{\\mathrm{ATM}} + S_{\\mathrm{OCEAN}} + S_{\\mathrm{LAND}}\\right)",
+      "symbols": [
+        {"symbol": "B_{\\mathrm{IM}}", "meaning": "global carbon budget imbalance residual", "unit": "GtC yr^-1"},
+        {"symbol": "E_{\\mathrm{FOS}}", "meaning": "fossil CO2 emissions (including cement carbonation)", "unit": "GtC yr^-1"},
+        {"symbol": "E_{\\mathrm{LUC}}", "meaning": "net land-use change CO2 emissions", "unit": "GtC yr^-1"},
+        {"symbol": "G_{\\mathrm{ATM}}", "meaning": "atmospheric CO2 growth rate", "unit": "GtC yr^-1"},
+        {"symbol": "S_{\\mathrm{OCEAN}}", "meaning": "net ocean CO2 sink", "unit": "GtC yr^-1"},
+        {"symbol": "S_{\\mathrm{LAND}}", "meaning": "net terrestrial land CO2 sink", "unit": "GtC yr^-1"}
+      ]
+    }
+  ],
+  "references": [
+    "usgs_water_distribution",
+    "rodell_etal_2015_water_cycle",
+    "canadell_etal_2021_ipcc_ch5",
+    "friedlingstein_etal_2026_gcb2025",
+    "fox_kemper_etal_2021_ipcc_ch9",
+    "ipcc_ar6_wgi_ch8_2021",
+    "noaa_oceanservice_conveyor",
+    "von_schuckmann_etal_2023_eei",
+    "wmo_2025_2026_state_climate",
+    "noaa_gml_co2_2026",
+    "esa_cci_ecv_2024"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution and repository CI remain pending.",
+      "Independent human hydrological/Earth-system review and formal licensing verification are deferred.",
+      "Abstract conservation equations only; does NOT provide operational flood forecasting, dam/reservoir safety calculations, or water engineering instructions."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

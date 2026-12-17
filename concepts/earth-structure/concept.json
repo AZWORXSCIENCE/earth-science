@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.geology.earth-structure",
+  "title": "Earth Structure and Composition",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.measurement.si-units",
+    "astronomy.planetary.solar-system"
+  ],
+  "learning_objectives": [
+    "Explain how planetary accretion and gravitational differentiation produced Earth's chemically distinct crust, mantle, outer core, and inner core.",
+    "Summarize radiometric evidence establishing Earth's approximate age of 4.54 +/- 0.05 billion years.",
+    "Distinguish compositional layering (crust, mantle, core) from mechanical rheology (lithosphere, asthenosphere, mesosphere).",
+    "Interpret seismic P-wave and S-wave velocity discontinuities and shadow zones as primary geophysical evidence for Earth's internal structure.",
+    "Apply spherical shell geometry, mean density, shallow hydrostatic pressure, and linear crustal geothermal equations while identifying their physical limits."
+  ],
+  "assumptions": [
+    "Idealized shell calculations treat Earth as a non-rotating, spherically symmetric planet with mean radius 6,371 km, neglecting rotational flattening (0.003353).",
+    "Piecewise-constant density shells approximate continuous radial compression inside Earth and omit 3-D lateral heterogeneity.",
+    "The hydrostatic formula P = rho * g * z assumes constant density and constant gravity, restricting accuracy to the shallow crust.",
+    "Linear conductive geothermal gradients apply only to shallow conductive lithosphere and break down in the convecting mantle."
+  ],
+  "equations": [
+    {
+      "latex": "V_{\\mathrm{shell}} = \\frac{4}{3}\\pi \\left(r_{\\mathrm{outer}}^{3} - r_{\\mathrm{inner}}^{3}\\right)",
+      "symbols": [
+        {"symbol": "V_{\\mathrm{shell}}", "meaning": "volume of a concentric spherical shell", "unit": "m^3"},
+        {"symbol": "r_{\\mathrm{outer}}", "meaning": "outer radius of the shell measured from Earth's center", "unit": "m"},
+        {"symbol": "r_{\\mathrm{inner}}", "meaning": "inner radius of the shell measured from Earth's center", "unit": "m"}
+      ]
+    },
+    {
+      "latex": "\\bar{\\rho} = \\frac{M}{V}",
+      "symbols": [
+        {"symbol": "\\bar{\\rho}", "meaning": "mean bulk density", "unit": "kg m^-3"},
+        {"symbol": "M", "meaning": "total mass", "unit": "kg"},
+        {"symbol": "V", "meaning": "total volume", "unit": "m^3"}
+      ]
+    },
+    {
+      "latex": "P(z) = \\rho g z",
+      "symbols": [
+        {"symbol": "P(z)", "meaning": "shallow lithostatic overburden pressure at depth z", "unit": "Pa"},
+        {"symbol": "\\rho", "meaning": "constant crustal rock density", "unit": "kg m^-3"},
+        {"symbol": "g", "meaning": "gravitational acceleration near Earth's surface", "unit": "m s^-2"},
+        {"symbol": "z", "meaning": "vertical depth below Earth's surface", "unit": "m"}
+      ]
+    },
+    {
+      "latex": "T(z) = T_{0} + G z",
+      "symbols": [
+        {"symbol": "T(z)", "meaning": "subsurface temperature at shallow crustal depth z", "unit": "K"},
+        {"symbol": "T_{0}", "meaning": "mean surface temperature", "unit": "K"},
+        {"symbol": "G", "meaning": "local conductive geothermal gradient", "unit": "K km^-1"},
+        {"symbol": "z", "meaning": "vertical depth below surface", "unit": "km"}
+      ]
+    }
+  ],
+  "references": [
+    "dziewonski_anderson_1981_prem",
+    "nasa_nssdca_earth_fact_sheet_2024",
+    "dalrymple_1991_age_earth",
+    "usgs_fs_2007_3004",
+    "mcdonough_sun_1995_composition",
+    "mcdonough_2003_core",
+    "rudnick_gao_2014_crust",
+    "davies_davies_2010_heatflux",
+    "anzellini_etal_2013_iron_melting",
+    "noaa_ncei_wmm2025",
+    "usgs_shadow_zone",
+    "ics_chart_2026",
+    "nist_codata_2022"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution on extracted files and CI runs are pending.",
+      "Independent human geophysical review and formal licensing verification are deferred.",
+      "Educational 4-layer constant-density shell model is an approximation to continuous 1-D PREM and 3-D seismic tomography."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

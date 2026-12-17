@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.geology.minerals-rocks",
+  "title": "Minerals and Rocks",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.geology.earth-structure",
+    "chemistry.fundamentals.chemical-bonding"
+  ],
+  "learning_objectives": [
+    "Apply the official International Mineralogical Association (IMA) criteria to distinguish minerals from mineraloids, synthetic crystals, and rocks.",
+    "Explain how crystal structure, chemical bonding, and silicate polymerization govern mineral cleavage, hardness, and density.",
+    "Interpret the Mohs hardness scale as an ordinal ranking distinct from quantitative indentation hardness and compute mineral density and specific gravity.",
+    "Classify igneous, sedimentary, and metamorphic rocks by origin, texture, and composition using conceptual IUGS and Wentworth frameworks.",
+    "Trace pathways of the rock cycle linking surface weathering, burial, metamorphism, and magmatism to Earth's tectonic settings, while recognizing classification limitations."
+  ],
+  "assumptions": [
+    "Mineral density equations assume homogeneous, inclusion-free single crystals at standard ambient temperature and pressure.",
+    "Composite rock bulk density assumes an ideal, zero-porosity linear volume-fraction mixture of constituent mineral phases.",
+    "Porous rock bulk density assumes a uniform two-phase solid-grain and single-fluid pore system without clay-bound water or mineral dissolution.",
+    "Simplified 1-D silica classification thresholds represent an educational projection of full IUGS QAPF and TAS classification schemes for unaltered igneous rocks."
+  ],
+  "equations": [
+    {
+      "latex": "\\rho = \\frac{m}{V}",
+      "symbols": [
+        {"symbol": "\\rho", "meaning": "mineral or rock mass density", "unit": "kg m^-3"},
+        {"symbol": "m", "meaning": "sample mass", "unit": "kg"},
+        {"symbol": "V", "meaning": "sample volume", "unit": "m^3"}
+      ]
+    },
+    {
+      "latex": "G_{\\mathrm{s}} = \\frac{\\rho}{\\rho_{\\mathrm{w}}}",
+      "symbols": [
+        {"symbol": "G_{\\mathrm{s}}", "meaning": "specific gravity relative to reference pure water", "unit": "dimensionless"},
+        {"symbol": "\\rho", "meaning": "mineral density", "unit": "kg m^-3"},
+        {"symbol": "\\rho_{\\mathrm{w}}", "meaning": "reference density of pure water (1,000 kg m^-3)", "unit": "kg m^-3"}
+      ]
+    },
+    {
+      "latex": "\\rho_{\\mathrm{bulk}} = \\sum_{i=1}^{n} f_{i} \\rho_{i}, \\quad \\sum_{i=1}^{n} f_{i} = 1",
+      "symbols": [
+        {"symbol": "\\rho_{\\mathrm{bulk}}", "meaning": "bulk density of a non-porous polymineralic rock", "unit": "kg m^-3"},
+        {"symbol": "f_{i}", "meaning": "modal volume fraction of mineral phase i", "unit": "dimensionless"},
+        {"symbol": "\\rho_{i}", "meaning": "density of mineral phase i", "unit": "kg m^-3"}
+      ]
+    },
+    {
+      "latex": "\\rho_{\\mathrm{porous}} = (1 - \\phi)\\rho_{\\mathrm{g}} + \\phi\\rho_{\\mathrm{f}}",
+      "symbols": [
+        {"symbol": "\\rho_{\\mathrm{porous}}", "meaning": "bulk density of a porous sedimentary rock", "unit": "kg m^-3"},
+        {"symbol": "\\phi", "meaning": "total porosity (void volume divided by bulk volume)", "unit": "dimensionless"},
+        {"symbol": "\\rho_{\\mathrm{g}}", "meaning": "solid mineral grain density", "unit": "kg m^-3"},
+        {"symbol": "\\rho_{\\mathrm{f}}", "meaning": "pore-filling fluid density", "unit": "kg m^-3"}
+      ]
+    }
+  ],
+  "references": [
+    "nickel_1995_mineral_definition",
+    "ima_cnmnc_list_2026",
+    "usgs_gemstones_mohs",
+    "broz_etal_2006_mohs",
+    "le_maitre_2002_igneous",
+    "wentworth_1922_clastic",
+    "fettes_desmons_2007_metamorphic",
+    "bgs_discovering_geology",
+    "rudnick_gao_2014_crust"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution and repository CI remain pending.",
+      "Independent human mineralogical/petrological review and formal licensing verification are deferred.",
+      "Contains conceptual explanations and benign synthetic calculations only; no physical testing or mineral extraction instructions are provided."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

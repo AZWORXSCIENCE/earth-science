@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.geology.geologic-processes",
+  "title": "Geologic Processes",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.geology.minerals-rocks",
+    "earth-science.geology.plate-tectonics"
+  ],
+  "learning_objectives": [
+    "Distinguish internal (endogenic) tectonic/volcanic processes from external (exogenic) weathering, erosion, transport, deposition, and soil-forming processes.",
+    "Relate crustal stress regimes (tension, compression, shear) to ductile folding, brittle faulting, conceptual earthquake rupture, and seismic moment magnitude.",
+    "Explain magma generation settings, eruption styles, volcanic landforms, and the conceptual Volcanic Explosivity Index (VEI).",
+    "Apply relative stratigraphic dating laws (Steno's principles, cross-cutting, inclusions, faunal succession) alongside closed-system radiometric decay mathematics.",
+    "Evaluate limitations of constant-rate geological models including the Sadler sedimentation effect, mechanical compaction, and open-system radiometric disturbance."
+  ],
+  "assumptions": [
+    "Conceptual radioactive decay assumes a closed chemical system with constant decay constant lambda, zero initial daughter isotopes (D_0 = 0), and no parent/daughter gain or loss after crystallization.",
+    "Linear sediment accumulation assumes steady net deposition without erosional hiatuses, overlooking the timescale-dependent Sadler effect.",
+    "One-dimensional mechanical compaction assumes conservation of incompressible solid mineral grain volume without chemical cementation or pressure dissolution.",
+    "Static seismic moment M_0 = mu * A * u_bar assumes uniform average slip over a planar fault patch in a homogeneous elastic crust."
+  ],
+  "equations": [
+    {
+      "latex": "N(t) = N_{0} e^{-\\lambda t}, \\quad \\lambda = \\frac{\\ln 2}{t_{1/2}}",
+      "symbols": [
+        {"symbol": "N(t)", "meaning": "number of remaining parent radionuclide atoms at time t", "unit": "dimensionless"},
+        {"symbol": "N_{0}", "meaning": "initial number of parent radionuclide atoms at t = 0", "unit": "dimensionless"},
+        {"symbol": "\\lambda", "meaning": "radioactive decay constant", "unit": "yr^-1"},
+        {"symbol": "t_{1/2}", "meaning": "radionuclide half-life", "unit": "yr"},
+        {"symbol": "t", "meaning": "elapsed time since system closure", "unit": "yr"}
+      ]
+    },
+    {
+      "latex": "t = \\frac{1}{\\lambda} \\ln\\left(1 + \\frac{D^{*}}{P}\\right)",
+      "symbols": [
+        {"symbol": "t", "meaning": "ideal closed-system radiometric age", "unit": "yr"},
+        {"symbol": "\\lambda", "meaning": "parent decay constant", "unit": "yr^-1"},
+        {"symbol": "D^{*}", "meaning": "number of radiogenic daughter atoms produced since closure", "unit": "dimensionless"},
+        {"symbol": "P", "meaning": "number of remaining parent atoms at measurement", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "h_{f} = h_{0} \\frac{1 - \\phi_{0}}{1 - \\phi_{f}}",
+      "symbols": [
+        {"symbol": "h_{f}", "meaning": "compacted sediment thickness", "unit": "m"},
+        {"symbol": "h_{0}", "meaning": "initial uncompacted sediment thickness", "unit": "m"},
+        {"symbol": "\\phi_{0}", "meaning": "initial sediment porosity", "unit": "dimensionless"},
+        {"symbol": "\\phi_{f}", "meaning": "final compacted porosity", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "M_{0} = \\mu A \\bar{u}, \\quad M_{w} = \\frac{2}{3}\\log_{10}(M_{0}) - 6.07",
+      "symbols": [
+        {"symbol": "M_{0}", "meaning": "seismic moment", "unit": "N m"},
+        {"symbol": "\\mu", "meaning": "crustal shear modulus (rigidity)", "unit": "Pa"},
+        {"symbol": "A", "meaning": "ruptured fault surface area", "unit": "m^2"},
+        {"symbol": "\\bar{u}", "meaning": "mean fault slip displacement", "unit": "m"},
+        {"symbol": "M_{w}", "meaning": "moment magnitude", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "steno_1669_stratigraphy",
+    "jenny_1941_soil",
+    "sadler_1981_sedimentation",
+    "wilkinson_mcelroy_2007_erosion",
+    "hanks_kanamori_1979_mw",
+    "newhall_self_1982_vei",
+    "jaffey_etal_1971_uranium",
+    "godwin_1962_radiocarbon",
+    "villa_etal_2015_rb87",
+    "ics_chart_2026",
+    "bgs_discovering_geology",
+    "usgs_hazard_forecasting_faqs",
+    "esdm_badan_geologi_2024"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution and repository CI remain pending.",
+      "Independent human geological review and formal licensing verification are deferred.",
+      "Contains abstract educational calculations only; excludes hazardous geological fieldwork, excavation, mineral processing, and practical radioactive-material procedures."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

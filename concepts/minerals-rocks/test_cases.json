@@ -1,0 +1,117 @@
+{
+  "concept_id": "earth-science.geology.minerals-rocks",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "All calculations test exact synthetic arithmetic and unit identities; natural mineral/rock densities vary with impurities, solid solution, and microcracks."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C02-T01",
+      "category": "normal",
+      "function": "mineral_density_kg_m3",
+      "inputs": {"mass_kg": 0.053, "volume_m3": 2.0e-5},
+      "expected": 2650.0,
+      "unit": "kg m^-3",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact synthetic quartz ratio 0.053 / 2e-5"
+    },
+    {
+      "id": "C02-T02",
+      "category": "normal",
+      "function": "specific_gravity",
+      "inputs": {"density_kg_m3": 2650.0},
+      "expected": 2.65,
+      "unit": "dimensionless",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact ratio 2650 / 1000"
+    },
+    {
+      "id": "C02-T03",
+      "category": "unit_conversion",
+      "function": "g_cm3_to_kg_m3",
+      "inputs": {"density_g_cm3": 7.58},
+      "expected": 7580.0,
+      "unit": "kg m^-3",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact SI scaling for synthetic galena reference density"
+    },
+    {
+      "id": "C02-T04",
+      "category": "conservation",
+      "function": "composite_rock_bulk_density_kg_m3",
+      "inputs": {
+        "volume_fractions": [0.30, 0.40, 0.20, 0.10],
+        "mineral_densities_kg_m3": [2650.0, 2560.0, 2680.0, 3050.0]
+      },
+      "expected": 2660.0,
+      "unit": "kg m^-3",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact linear combination 795 + 1024 + 536 + 305"
+    },
+    {
+      "id": "C02-T05",
+      "category": "normal",
+      "function": "porous_rock_bulk_density_kg_m3",
+      "inputs": {"grain_density_kg_m3": 2650.0, "porosity": 0.20, "pore_fluid_density_kg_m3": 1000.0},
+      "expected": 2320.0,
+      "unit": "kg m^-3",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact water-saturated sandstone mixture 0.8*2650 + 0.2*1000"
+    },
+    {
+      "id": "C02-T06",
+      "category": "boundary",
+      "function": "classify_igneous_silica",
+      "inputs": {"sequence_sio2_wt_pct": [44.9, 45.0, 52.0, 63.0, 63.1]},
+      "expected": ["ultramafic", "mafic", "intermediate", "intermediate", "felsic"],
+      "unit": "category",
+      "reference_basis": "Exact IUGS 1-D silica boundary transitions at 45, 52, and 63 wt%"
+    },
+    {
+      "id": "C02-T07",
+      "category": "boundary",
+      "function": "porous_rock_bulk_density_kg_m3",
+      "inputs": {"grain_density_kg_m3": 2710.0, "porosity": 0.0, "pore_fluid_density_kg_m3": 1000.0},
+      "expected": 2710.0,
+      "unit": "kg m^-3",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Zero-porosity limit recovers solid grain density"
+    },
+    {
+      "id": "C02-T08",
+      "category": "invalid",
+      "function": "composite_rock_bulk_density_kg_m3",
+      "inputs": {"volume_fractions": [0.5, 0.4], "mineral_densities_kg_m3": [2650.0, 2710.0]},
+      "expected_exception": "ValueError",
+      "reference_basis": "Volume fractions summing to 0.9 violate mass/volume closure"
+    },
+    {
+      "id": "C02-T09",
+      "category": "invalid",
+      "function": "mineral_density_kg_m3",
+      "inputs": {"mass_kg": 1.0, "volume_m3": 0.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Zero volume rejected to prevent division by zero"
+    },
+    {
+      "id": "C02-T10",
+      "category": "invalid",
+      "function": "specific_gravity",
+      "inputs": {"density_kg_m3": true},
+      "expected_exception": "TypeError",
+      "reference_basis": "Boolean input explicitly rejected by _validate_finite"
+    }
+  ]
+}

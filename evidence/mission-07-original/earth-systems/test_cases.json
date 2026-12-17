@@ -1,0 +1,121 @@
+{
+  "concept_id": "earth-science.hydrology.earth-systems",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "All conservation and unit tests use 1e-12 precision; global hydrological closure verifies optimized Rodell et al. (2015) fluxes rather than unadjusted raw observations."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 against 30-digit mpmath references on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C06-T01",
+      "category": "normal",
+      "function": "watershed_storage_change_mm",
+      "inputs": {"precipitation_mm": 1200.0, "evapotranspiration_mm": 720.0, "runoff_mm": 420.0, "net_groundwater_outflow_mm": 10.0},
+      "expected": 50.0,
+      "unit": "mm",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact conservation 1200 - 720 - 420 - 10"
+    },
+    {
+      "id": "C06-T02",
+      "category": "unit_conversion",
+      "function": "watershed_flux_volume_m3",
+      "inputs": {"depth_mm": 420.0, "basin_area_km2": 500.0},
+      "expected": 2.1e8,
+      "unit": "m^3",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact unit identity 420 * 500 * 1000 m^3"
+    },
+    {
+      "id": "C06-T03",
+      "category": "conservation",
+      "function": "global_water_cycle_closure_check",
+      "inputs": {"p_land_km3_yr": 116500.0, "et_land_km3_yr": 70600.0, "q_land_km3_yr": 45900.0, "p_ocean_km3_yr": 403600.0, "e_ocean_km3_yr": 449500.0},
+      "target_field": "all_residuals",
+      "expected": {"land_residual_km3_yr": 0.0, "ocean_residual_km3_yr": 0.0, "atmosphere_residual_km3_yr": 0.0},
+      "unit": "km^3 yr^-1",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-9,
+      "reference_basis": "Exact closure of Rodell et al. (2015) optimized global water cycle fluxes"
+    },
+    {
+      "id": "C06-T04",
+      "category": "normal",
+      "function": "reservoir_residence_time_yr",
+      "inputs": {"storage_volume_km3": 12900.0, "throughput_flux_km3_per_yr": 520100.0},
+      "expression": "result * 365.25",
+      "expected": 9.059267449,
+      "unit": "days",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath (12900 / 520100) * 365.25"
+    },
+    {
+      "id": "C06-T05",
+      "category": "normal",
+      "function": "reservoir_residence_time_yr",
+      "inputs": {"storage_volume_km3": 1338000000.0, "throughput_flux_km3_per_yr": 449500.0},
+      "expected": 2976.640711902,
+      "unit": "yr",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath 1338000000 / 449500"
+    },
+    {
+      "id": "C06-T06",
+      "category": "normal",
+      "function": "darcy_volumetric_discharge_m3_s",
+      "inputs": {"hydraulic_conductivity_m_s": 1.0e-4, "area_m2": 200.0, "head_drop_m": 5.0, "flow_length_m": 1000.0},
+      "expected": 1.0e-4,
+      "unit": "m^3 s^-1",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact Darcy product 1e-4 * 200 * (5 / 1000)"
+    },
+    {
+      "id": "C06-T07",
+      "category": "conservation",
+      "function": "carbon_budget_imbalance_gtc_yr",
+      "inputs": {"e_fos": 10.0, "e_luc": 1.0, "g_atm": 5.0, "s_ocean": 3.0, "s_land": 3.0},
+      "expected": 0.0,
+      "unit": "GtC yr^-1",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact closed carbon budget balance (10+1) - (5+3+3) == 0"
+    },
+    {
+      "id": "C06-T08",
+      "category": "boundary",
+      "function": "darcy_volumetric_discharge_m3_s",
+      "inputs": {"hydraulic_conductivity_m_s": 1.0e-4, "area_m2": 200.0, "head_drop_m": 0.0, "flow_length_m": 1000.0},
+      "expected": 0.0,
+      "unit": "m^3 s^-1",
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "reference_basis": "Zero hydraulic gradient produces zero Darcy discharge"
+    },
+    {
+      "id": "C06-T09",
+      "category": "invalid",
+      "function": "reservoir_residence_time_yr",
+      "inputs": {"storage_volume_km3": 1000.0, "throughput_flux_km3_per_yr": 0.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Zero throughput flux rejected to prevent infinite residence time"
+    },
+    {
+      "id": "C06-T10",
+      "category": "invalid",
+      "function": "watershed_storage_change_mm",
+      "inputs": {"precipitation_mm": -10.0, "evapotranspiration_mm": 5.0, "runoff_mm": 2.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Negative precipitation is physically invalid"
+    }
+  ]
+}
