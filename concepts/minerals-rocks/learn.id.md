@@ -1,0 +1,19 @@
+#### Mineral dan Batuan (Catatan Pembelajaran — Versi 0.1.0)
+
+##### 1. Definisi Mineral dan Struktur Kristal
+
+Menurut Asosiasi Mineralogi Internasional (IMA; Nickel, 1995), **mineral** adalah unsur atau senyawa kimia yang pada umumnya berbentuk kristal dan terbentuk melalui proses geologi alami. Artinya, mineral harus terbentuk secara alami, berwujud padat (raksa alami merupakan pengecualian historis), memiliki **struktur kristal** teratur, berkomposisi kimia tertentu (termasuk larutan padat seperti olivin (Mg,Fe)₂SiO₄), dan berasal dari proses geologi anorganik. Bahan amorf seperti obsidian dan opal digolongkan sebagai **mineraloid**, bukan mineral sejati. Daftar resmi IMA-CNMNC mencakup lebih dari 6.200 spesies mineral sah (tercatat 6.226 spesies per Juli 2026 pada ringkasan komunitas Mindat).
+
+Karena oksigen (46,1%) dan silikon (28,2%) mendominasi kerak Bumi, kelompok **mineral silikat** berbasis tetrahedron (SiO₄)⁴⁻ (kuarsa, felspar, mika, piroksen, amfibol, olivin) menjadi penyusun utama batuan. Kelompok **non-silikat** mencakup karbonat (kalsit), oksida (korundum, hematit), sulfida (pirit, galena), sulfat (gipsum), halida (halit, fluorit), fosfat (apatit), dan unsur murni (intan, grafit).
+
+##### 2. Sifat Fisik, Skala Mohs, dan Massa Jenis
+
+Sifat fisik mineral—kilap (*luster*), gores (*streak*), belahan (*cleavage*), pecahan (*fracture*), kekerasan, dan berat jenis (*specific gravity*)—mencerminkan struktur kristal serta kekuatan ikatan kimianya. **Skala kekerasan Mohs** (1822) mengurutkan 10 mineral standar dari 1 (talk) hingga 10 (intan) berdasarkan ketahanan gores. Skala Mohs bersifat **ordinal** (bukan linier): pengujian indentasi mikro (Broz dkk., 2006) menunjukkan kekerasan korundum (Mohs 9) sebesar 21,22 GPa, sedangkan nilai literatur intan (Mohs 10) melonjak hingga ~115 GPa—lebih dari lima kali lipat dalam satu langkah Mohs. **Berat jenis** ($G_s = \rho/\rho_w$) membandingkan massa jenis mineral dengan air murni (1.000 kg m⁻³).
+
+##### 3. Tiga Kelompok Batuan, Kondisi Geologi, dan Siklus Batuan
+
+**Batuan** adalah agregat padat alami dari satu atau lebih mineral. Mengikuti klasifikasi IUGS, Wentworth, dan BGS, **batuan beku (*igneous*)** terbentuk dari pembekuan magma di bawah permukaan (**intrusif/plutonik**, berbutir kasar seperti granit dan gabro; diagram QAPF) atau pembekuan lava di permukaan (**ekstrusif/vulkanik**, berbutir halus seperti basal, andesit, riolit; diagram TAS), dengan rentang SiO₂ ultramafik (<45%), mafik (45–52%), intermediet (52–63%), dan felsik (>63%). **Batuan sedimen** terbentuk melalui pelapukan, erosi, transportasi, pengendapan, dan **litifikasi** (kompaksi serta sementasi), terbagi menjadi klastik menurut skala ukuran butir Wentworth (lempung, lanau, pasir, kerikil/konglomerat) serta sedimen kimia/biokimia seperti batugamping (CaCO₃). **Batuan metamorf/malihan** terbentuk dalam **keadaan padat** akibat suhu, tekanan, dan fluida terhadap batuan asal (**protolit**), membentuk seri berfoliasi (batusabak → filit → sekis → gneis) maupun non-foliasi (marmer, kuarsit). **Siklus batuan** menghubungkan ketiganya dengan tatanan tektonik (punggungan samudra, zona subduksi, cekungan sedimen, dan jalur tumbukan benua).
+
+##### 4. Contoh Perhitungan Sintetis dan Batasan Klasifikasi
+
+Granit sintetis non-poros (30% kuarsa 2.650, 40% ortoklas 2.560, 20% plagioklas 2.680, 10% biotit 3.050 kg m⁻³) memiliki $\rho_{\text{bulk}} = 2.660,0$ kg m⁻³, lebih ringan dibandingkan basal sintetis (3.003,0 kg m⁻³). Batupasir kuarsa sintetis berporositas $\phi = 0,20$ memiliki massa jenis kering 2.120,0 kg m⁻³ dan jenuh air tawar 2.320,0 kg m⁻³. Batuan metamorf tidak terbentuk melalui pelelehan total, dan seluruh batas klasifikasi batuan merupakan konvensi ilmiah di atas spektrum alam yang kontinu. Modul ini bersifat konseptual dan matematis tanpa prosedur uji fisik destruktif maupun ekstraksi mineral.

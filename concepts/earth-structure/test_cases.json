@@ -1,0 +1,129 @@
+{
+  "concept_id": "earth-science.geology.earth-structure",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "Exact geometric/arithmetic identities use 1e-12 tolerance; idealized 4-layer planetary mass is compared against NASA NSSDCA observed mass within 1% physical model approximation bound."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 against 30-digit mpmath references on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C01-T01",
+      "category": "normal",
+      "function": "sphere_volume_m3",
+      "inputs": {"radius_m": 6371000.0},
+      "expected": 1.0832069168457536e21,
+      "unit": "m^3",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath calculation of (4/3)*pi*(6371000)^3"
+    },
+    {
+      "id": "C01-T02",
+      "category": "normal",
+      "function": "mean_density_kg_m3",
+      "inputs": {"mass_kg": 5.9722e24, "volume_m3": 1.0832069168457536e21},
+      "expected": 5513.443375519,
+      "unit": "kg m^-3",
+      "rel_tol": 1e-9,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent mpmath M/V using NASA NSSDCA mass and R=6371 km sphere"
+    },
+    {
+      "id": "C01-T03",
+      "category": "conservation",
+      "function": "idealized_earth_layer_model",
+      "inputs": {
+        "layers": [
+          {"name": "inner_core", "r_inner_m": 0.0, "r_outer_m": 1221500.0, "density_kg_m3": 12900.0},
+          {"name": "outer_core", "r_inner_m": 1221500.0, "r_outer_m": 3480000.0, "density_kg_m3": 10900.0},
+          {"name": "mantle", "r_inner_m": 3480000.0, "r_outer_m": 6346600.0, "density_kg_m3": 4450.0},
+          {"name": "crust", "r_inner_m": 6346600.0, "r_outer_m": 6371000.0, "density_kg_m3": 2800.0}
+        ]
+      },
+      "target_field": "total_volume_m3",
+      "expected": 1.0832069168457536e21,
+      "unit": "m^3",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact telescoping shell volume conservation equals sphere_volume_m3(6371000)"
+    },
+    {
+      "id": "C01-T04",
+      "category": "conservation",
+      "function": "idealized_earth_layer_model",
+      "inputs": {"same_as": "C01-T03"},
+      "target_field": "sum(layer.volume_fraction)",
+      "expected": 1.0,
+      "unit": "dimensionless",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact partition of unity for layer volume fractions"
+    },
+    {
+      "id": "C01-T05",
+      "category": "model_approximation",
+      "function": "idealized_earth_layer_model",
+      "inputs": {"same_as": "C01-T03"},
+      "target_field": "total_mass_kg",
+      "expected": 5.953722e24,
+      "unit": "kg",
+      "rel_tol": 1e-5,
+      "abs_tol": 0.0,
+      "reference_basis": "4-layer piecewise-constant model (-0.31% vs NASA 5.9722e24 kg; physical approximation bound 1%)"
+    },
+    {
+      "id": "C01-T06",
+      "category": "normal",
+      "function": "hydrostatic_crustal_pressure_pa",
+      "inputs": {"density_kg_m3": 2800.0, "depth_m": 24400.0, "g_m_s2": 9.80665},
+      "expected": 669990328.0,
+      "unit": "Pa",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact decimal product 2800 * 9.80665 * 24400 verified by mpmath"
+    },
+    {
+      "id": "C01-T07",
+      "category": "normal",
+      "function": "linear_geothermal_temperature_k",
+      "inputs": {"surface_temp_k": 288.15, "gradient_k_per_km": 25.0, "depth_km": 10.0},
+      "expected": 538.15,
+      "unit": "K",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact linear evaluation 288.15 + 25*10 (265.0 C)"
+    },
+    {
+      "id": "C01-T08",
+      "category": "boundary",
+      "function": "sphere_volume_m3",
+      "inputs": {"radius_m": 0.0},
+      "expected": 0.0,
+      "unit": "m^3",
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "reference_basis": "Zero-radius degenerate sphere boundary"
+    },
+    {
+      "id": "C01-T09",
+      "category": "invalid",
+      "function": "sphere_volume_m3",
+      "inputs": {"radius_m": -1.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Negative physical radius rejected"
+    },
+    {
+      "id": "C01-T10",
+      "category": "invalid",
+      "function": "mean_density_kg_m3",
+      "inputs": {"mass_kg": "NaN", "volume_m3": 1.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Non-finite IEEE-754 float rejected by _validate_finite"
+    }
+  ]
+}

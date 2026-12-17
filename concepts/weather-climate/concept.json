@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.atmosphere.weather-climate",
+  "title": "Atmosphere, Weather and Climate",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.geology.earth-structure",
+    "physics.mechanics.energy-conservation",
+    "statistics.descriptive.summary"
+  ],
+  "learning_objectives": [
+    "Describe the chemical composition and thermal-pressure stratification of Earth's atmosphere (troposphere, stratosphere, mesosphere, thermosphere, exosphere).",
+    "Derive and apply idealized hydrostatic barometric equations for isothermal and linear-lapse atmospheres while recognizing dry-air idealizations.",
+    "Explain solar radiation, planetary albedo, Earth's energy balance, and the radiative physics of the natural and enhanced greenhouse effect.",
+    "Relate uneven solar heating, pressure gradients, and the Coriolis effect to global three-cell atmospheric circulation, winds, humidity, clouds, and precipitation.",
+    "Distinguish short-term weather, natural climate variability, long-term climate normals (30-year WMO standard), historical observations, statistical anomalies, and climate model projections with quantified uncertainties."
+  ],
+  "assumptions": [
+    "Standard barometric profiles assume dry ideal gas air of constant molar mass (0.0289644 kg mol^-1), constant standard gravity (9.80665 m s^-2), and static hydrostatic equilibrium.",
+    "Zero-dimensional planetary radiative equilibrium treats Earth as a rapidly rotating isothermal sphere absorbing uniform solar flux S_0*(1-alpha)/4 and radiating as a blackbody.",
+    "The single-layer gray-atmosphere greenhouse model assumes complete shortwave transparency, uniform infrared emissivity epsilon, and purely radiative energy transfer without vertical convection or clouds.",
+    "Synthetic temperature summary statistics illustrate WMO baseline anomaly calculations and are not operational weather forecasts or real meteorological station records."
+  ],
+  "equations": [
+    {
+      "latex": "P(z) = P_{0} \\exp\\left(-\\frac{z}{H}\\right), \\quad H = \\frac{R T}{M g_{0}}",
+      "symbols": [
+        {"symbol": "P(z)", "meaning": "isothermal hydrostatic atmospheric pressure at altitude z", "unit": "Pa"},
+        {"symbol": "P_{0}", "meaning": "reference sea-level atmospheric pressure (101,325 Pa)", "unit": "Pa"},
+        {"symbol": "z", "meaning": "altitude above mean sea level", "unit": "m"},
+        {"symbol": "H", "meaning": "atmospheric pressure scale height", "unit": "m"},
+        {"symbol": "R", "meaning": "molar gas constant (8.314462618 J mol^-1 K^-1)", "unit": "J mol^-1 K^-1"},
+        {"symbol": "T", "meaning": "constant atmospheric absolute temperature", "unit": "K"},
+        {"symbol": "M", "meaning": "molar mass of dry air (0.0289644 kg mol^-1)", "unit": "kg mol^-1"},
+        {"symbol": "g_{0}", "meaning": "standard gravitational acceleration (9.80665 m s^-2)", "unit": "m s^-2"}
+      ]
+    },
+    {
+      "latex": "P(z) = P_{0} \\left(1 - \\frac{L z}{T_{0}}\\right)^{\\frac{g_{0} M}{R L}}",
+      "symbols": [
+        {"symbol": "P(z)", "meaning": "tropospheric hydrostatic pressure with constant lapse rate L", "unit": "Pa"},
+        {"symbol": "T_{0}", "meaning": "sea-level standard temperature (288.15 K)", "unit": "K"},
+        {"symbol": "L", "meaning": "standard tropospheric temperature lapse rate (0.0065 K m^-1)", "unit": "K m^-1"}
+      ]
+    },
+    {
+      "latex": "F_{\\mathrm{abs}} = \\frac{S_{0}}{4}(1 - \\alpha), \\quad T_{\\mathrm{eff}} = \\left[\\frac{S_{0}(1 - \\alpha)}{4\\sigma}\\right]^{1/4}",
+      "symbols": [
+        {"symbol": "F_{\\mathrm{abs}}", "meaning": "global mean absorbed solar radiative flux", "unit": "W m^-2"},
+        {"symbol": "S_{0}", "meaning": "total solar irradiance at 1 AU (~1,360.8 W m^-2)", "unit": "W m^-2"},
+        {"symbol": "\\alpha", "meaning": "planetary Bond albedo (~0.294)", "unit": "dimensionless"},
+        {"symbol": "T_{\\mathrm{eff}}", "meaning": "effective blackbody radiating temperature", "unit": "K"},
+        {"symbol": "\\sigma", "meaning": "Stefan-Boltzmann constant (5.670374419e-8 W m^-2 K^-4)", "unit": "W m^-2 K^-4"}
+      ]
+    },
+    {
+      "latex": "T_{s} = T_{\\mathrm{eff}} \\left(\\frac{2}{2 - \\varepsilon}\\right)^{1/4}",
+      "symbols": [
+        {"symbol": "T_{s}", "meaning": "idealized single-layer gray-atmosphere equilibrium surface temperature", "unit": "K"},
+        {"symbol": "T_{\\mathrm{eff}}", "meaning": "effective radiating temperature to space", "unit": "K"},
+        {"symbol": "\\varepsilon", "meaning": "effective atmospheric longwave emissivity/absorptivity in [0, 1]", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "noaa_nasa_usaf_1976_ussa",
+    "nist_codata_2022",
+    "kopp_lean_2011_tsi",
+    "nasa_eo_2009_energy_budget",
+    "noaa_jetstream_circulation",
+    "noaa_gml_co2_2026",
+    "ipcc_ar6_wgi_spm_2021",
+    "forster_etal_2021_ipcc_ch7",
+    "ipcc_ar6_wgi_ch8_2021",
+    "wmo_2017_normals",
+    "wmo_2025_2026_state_climate",
+    "von_schuckmann_etal_2023_eei",
+    "esa_cci_ecv_2024",
+    "bmkg_iklim_2026",
+    "nasa_nssdca_earth_fact_sheet_2024"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution and repository CI checks are pending.",
+      "Independent human atmospheric/climate science review and formal licensing verification are deferred.",
+      "Computational examples are idealized educational models and synthetic statistical exercises, never operational weather or climate forecasts."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

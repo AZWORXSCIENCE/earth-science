@@ -1,0 +1,121 @@
+{
+  "concept_id": "earth-science.geology.geologic-processes",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "Tests exact closed-system decay, solid-volume conservation, and logarithmic Mw scaling; real samples require isochron/concordia validation and stratigraphic completeness assessment."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 against 30-digit mpmath references on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C04-T01",
+      "category": "normal",
+      "function": "decay_constant_per_yr",
+      "inputs": {"half_life_yr": 4.4683e9},
+      "expected": 1.551254796142e-10,
+      "unit": "yr^-1",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath ln(2)/4.4683e9 (matches Jaffey 1971 1.55125e-10)"
+    },
+    {
+      "id": "C04-T02",
+      "category": "normal",
+      "function": "remaining_parent_atoms",
+      "inputs": {"n0": 1000.0, "half_life_yr": 5730.0, "elapsed_yr": 11460.0},
+      "expected": 250.0,
+      "unit": "atoms",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact two-half-life decay 1000 * (1/2)^2"
+    },
+    {
+      "id": "C04-T03",
+      "category": "conservation",
+      "function": "remaining_parent_atoms",
+      "inputs": {"n0": 1000.0, "half_life_yr": 5730.0, "elapsed_yr": 3000.0},
+      "expression": "N(t) + (N0 - N(t))",
+      "expected": 1000.0,
+      "unit": "atoms",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Closed-system conservation of parent + radiogenic daughter nuclei"
+    },
+    {
+      "id": "C04-T04",
+      "category": "normal",
+      "function": "radiometric_age_yr",
+      "inputs": {"daughter_to_parent_ratio": 0.980, "half_life_yr": 4.4683e9},
+      "expected": 4.403512e9,
+      "unit": "yr",
+      "rel_tol": 1e-6,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath calculation ln(1.98)/(ln(2)/4.4683e9)"
+    },
+    {
+      "id": "C04-T05",
+      "category": "unit_conversion",
+      "function": "sediment_thickness_m",
+      "inputs": {"rate_mm_per_yr": 0.1, "duration_yr": 1.0e6},
+      "expected": 100.0,
+      "unit": "m",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact unit conversion (0.1 mm/yr * 1e6 yr) / 1000"
+    },
+    {
+      "id": "C04-T06",
+      "category": "conservation",
+      "function": "compacted_sediment_thickness_m",
+      "inputs": {"initial_thickness_m": 100.0, "initial_porosity": 0.50, "final_porosity": 0.20},
+      "expected": 62.5,
+      "unit": "m",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact solid grain thickness conservation 62.5*(1-0.2) == 100*(1-0.5) == 50.0 m"
+    },
+    {
+      "id": "C04-T07",
+      "category": "conservation",
+      "function": "moment_magnitude",
+      "inputs": {"m0_a": 6.0e19, "m0_b": 1.8973665961010276e21},
+      "expression": "moment_magnitude(m0_b) - moment_magnitude(m0_a)",
+      "expected": 1.0,
+      "unit": "Mw",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact Hanks-Kanamori +1.0 Mw step per 10^1.5x seismic moment"
+    },
+    {
+      "id": "C04-T08",
+      "category": "boundary",
+      "function": "radiometric_age_yr",
+      "inputs": {"daughter_to_parent_ratio": 0.0, "half_life_yr": 5730.0},
+      "expected": 0.0,
+      "unit": "yr",
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "reference_basis": "Zero accumulated daughter corresponds to zero age (t = 0)"
+    },
+    {
+      "id": "C04-T09",
+      "category": "invalid",
+      "function": "radiometric_age_yr",
+      "inputs": {"daughter_to_parent_ratio": -0.1, "half_life_yr": 5730.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Negative isotope ratio is unphysical"
+    },
+    {
+      "id": "C04-T10",
+      "category": "invalid",
+      "function": "compacted_sediment_thickness_m",
+      "inputs": {"initial_thickness_m": 100.0, "initial_porosity": 1.0, "final_porosity": 0.2},
+      "expected_exception": "ValueError",
+      "reference_basis": "Porosity of 1.0 contains zero solid sediment grains"
+    }
+  ]
+}

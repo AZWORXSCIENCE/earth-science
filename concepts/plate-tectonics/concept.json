@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.1.0",
+  "id": "earth-science.geology.plate-tectonics",
+  "title": "Plate Tectonics",
+  "domain": "earth-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "earth-science.geology.earth-structure",
+    "earth-science.geology.minerals-rocks",
+    "physics.mechanics.energy-conservation"
+  ],
+  "learning_objectives": [
+    "Trace the scientific evolution from Alfred Wegener's continental drift hypothesis to modern plate tectonic theory supported by paleomagnetic, seafloor, seismic, and geodetic evidence.",
+    "Contrast divergent, convergent (ocean-continent, ocean-ocean, continent-continent), and transform plate boundaries and their characteristic landforms, volcanism, and seismicity.",
+    "Explain mantle convection, slab pull, and ridge push as interconnected physical drivers of lithospheric plate motion.",
+    "Perform idealized linear displacement, half-spreading age, and spherical Euler-pole velocity calculations using exact geological unit conversions.",
+    "Clearly distinguish long-term tectonic hazard interpretation from operational earthquake prediction and volcanic eruption forecasting."
+  ],
+  "assumptions": [
+    "Idealized displacement equations assume constant plate velocity and fixed boundary geometry over the specified geological interval.",
+    "Symmetrical seafloor spreading assumes equal half-spreading rates on both flanks of a mid-ocean ridge with negligible asymmetric ridge jumps.",
+    "Euler-pole rigid-plate rotation assumes perfectly rigid spherical lithospheric caps on a mean spherical Earth (R = 6,371 km), neglecting diffuse intraplate deformation.",
+    "Long-term plate kinematics describe multimillion-year averages and cannot predict the timing, location, or magnitude of individual earthquakes or volcanic eruptions."
+  ],
+  "equations": [
+    {
+      "latex": "d = v \\Delta t",
+      "symbols": [
+        {"symbol": "d", "meaning": "idealized cumulative plate displacement", "unit": "km"},
+        {"symbol": "v", "meaning": "constant relative plate velocity (1 mm yr^-1 = 1 km Myr^-1)", "unit": "mm yr^-1"},
+        {"symbol": "\\Delta t", "meaning": "elapsed geological duration", "unit": "Myr"}
+      ]
+    },
+    {
+      "latex": "v_{\\mathrm{half}} = \\frac{1}{2} v_{\\mathrm{full}}, \\quad t_{\\mathrm{crust}} = \\frac{x}{v_{\\mathrm{half}}}",
+      "symbols": [
+        {"symbol": "v_{\\mathrm{half}}", "meaning": "symmetric half-spreading rate on one ridge flank", "unit": "mm yr^-1"},
+        {"symbol": "v_{\\mathrm{full}}", "meaning": "full spreading rate separating two diverging plates", "unit": "mm yr^-1"},
+        {"symbol": "t_{\\mathrm{crust}}", "meaning": "idealized oceanic crust age", "unit": "Myr"},
+        {"symbol": "x", "meaning": "perpendicular distance from the spreading ridge axis", "unit": "km"}
+      ]
+    },
+    {
+      "latex": "v(\\theta) = \\omega R \\sin\\theta",
+      "symbols": [
+        {"symbol": "v(\\theta)", "meaning": "tangential linear plate speed at angular distance theta from its Euler pole", "unit": "km Myr^-1"},
+        {"symbol": "\\omega", "meaning": "angular rotation rate of the rigid plate", "unit": "rad Myr^-1"},
+        {"symbol": "R", "meaning": "mean spherical radius of Earth (6,371 km)", "unit": "km"},
+        {"symbol": "\\theta", "meaning": "great-circle angular distance (colatitude) from the Euler pole", "unit": "rad"}
+      ]
+    }
+  ],
+  "references": [
+    "wegener_1915_kontinente",
+    "vine_matthews_1963_magnetic",
+    "wilson_1965_transform",
+    "forsyth_uyeda_1975_forces",
+    "kious_tilling_1996_dynamic_earth",
+    "demets_etal_2010_morvel",
+    "argus_etal_2011_nnrmorvel56",
+    "usgs_hazard_forecasting_faqs",
+    "esdm_badan_geologi_2024",
+    "bgs_discovering_geology",
+    "noaa_ncei_wmm2025",
+    "ics_chart_2026"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft; official AZWORXSCIENCE/core/validator.py CLI execution and CI checks are pending.",
+      "Independent human geophysical/tectonic review and formal licensing verification are deferred.",
+      "Kinematic formulas represent educational long-term averages and must never be used for operational seismic or volcanic forecasting."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "derivation.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

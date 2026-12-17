@@ -1,0 +1,119 @@
+{
+  "concept_id": "earth-science.geology.plate-tectonics",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "Euler-pole antipode sin(pi) exhibits IEEE-754 floating-point residual (~8.9e-15 mm/yr), checked with abs_tol=1e-12."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 against 30-digit mpmath references on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C03-T01",
+      "category": "normal",
+      "function": "plate_displacement_km",
+      "inputs": {"rate_mm_per_yr": 25.0, "duration_myr": 200.0},
+      "expected": 5000.0,
+      "unit": "km",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact product 25 * 200"
+    },
+    {
+      "id": "C03-T02",
+      "category": "unit_conversion",
+      "function": "plate_displacement_km",
+      "inputs": {"rate_mm_per_yr": 1.0, "duration_myr": 1.0},
+      "expected": 1.0,
+      "unit": "km",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact unit identity 1 mm/yr * 1 Myr = 1 km"
+    },
+    {
+      "id": "C03-T03",
+      "category": "conservation",
+      "function": "plate_duration_myr",
+      "inputs": {"distance_km": 650.0, "rate_mm_per_yr": 65.0},
+      "expected": 10.0,
+      "unit": "Myr",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact inverse of plate_displacement_km(65, 10)"
+    },
+    {
+      "id": "C03-T04",
+      "category": "normal",
+      "function": "seafloor_age_myr",
+      "inputs": {"distance_from_ridge_km": 1000.0, "half_rate_mm_per_yr": 12.5},
+      "expected": 80.0,
+      "unit": "Myr",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact symmetric spreading ratio 1000 / 12.5"
+    },
+    {
+      "id": "C03-T05",
+      "category": "normal",
+      "function": "euler_pole_linear_speed_mm_per_yr",
+      "inputs": {"angular_rate_deg_per_myr": 0.651, "colatitude_deg": 90.0, "radius_km": 6371.0},
+      "expected": 72.387897246,
+      "unit": "mm yr^-1",
+      "rel_tol": 1e-9,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath calculation of (0.651*pi/180)*6371"
+    },
+    {
+      "id": "C03-T06",
+      "category": "boundary",
+      "function": "euler_pole_linear_speed_mm_per_yr",
+      "inputs": {"angular_rate_deg_per_myr": 0.651, "colatitude_deg": 0.0},
+      "expected": 0.0,
+      "unit": "mm yr^-1",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-15,
+      "reference_basis": "Zero tangential velocity directly at Euler pole"
+    },
+    {
+      "id": "C03-T07",
+      "category": "boundary",
+      "function": "euler_pole_linear_speed_mm_per_yr",
+      "inputs": {"angular_rate_deg_per_myr": 0.651, "colatitude_deg": 180.0},
+      "expected": 0.0,
+      "unit": "mm yr^-1",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Zero tangential velocity at antipodal Euler pole (accounts for sin(pi) float rounding)"
+    },
+    {
+      "id": "C03-T08",
+      "category": "boundary",
+      "function": "plate_displacement_km",
+      "inputs": {"rate_mm_per_yr": 70.0, "duration_myr": 0.0},
+      "expected": 0.0,
+      "unit": "km",
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "reference_basis": "Zero elapsed time yields zero displacement"
+    },
+    {
+      "id": "C03-T09",
+      "category": "invalid",
+      "function": "plate_duration_myr",
+      "inputs": {"distance_km": 100.0, "rate_mm_per_yr": 0.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Zero spreading rate rejected for duration inversion"
+    },
+    {
+      "id": "C03-T10",
+      "category": "invalid",
+      "function": "plate_displacement_km",
+      "inputs": {"rate_mm_per_yr": "Infinity", "duration_myr": 10.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Non-finite rate rejected by _validate_finite"
+    }
+  ]
+}

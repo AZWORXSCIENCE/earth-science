@@ -1,0 +1,123 @@
+{
+  "concept_id": "earth-science.atmosphere.weather-climate",
+  "version": "0.1.0",
+  "tolerance_policy": {
+    "default_rel_tol": 1e-12,
+    "default_abs_tol": 1e-12,
+    "model_approximation_notes": "Troposphere 11 km pressure matches 30-digit mpmath to 1e-12 and USSA 1976 tabulated 22,632.1 Pa within 0.0024% (reflecting CODATA 2022 R vs. 1976 R*)."
+  },
+  "execution_status": {
+    "prototype_verification": "10/10 prototype assertions passed in Python 3.11.8 against 30-digit mpmath references on 2026-12-17",
+    "extracted_file_ci_status": "unexecuted_pending_github_integration"
+  },
+  "cases": [
+    {
+      "id": "C05-T01",
+      "category": "normal",
+      "function": "scale_height_m",
+      "inputs": {"temperature_k": 288.15},
+      "expected": 8434.660310508,
+      "unit": "m",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath R*T0/(M*g0) with CODATA 2022 R"
+    },
+    {
+      "id": "C05-T02",
+      "category": "normal",
+      "function": "troposphere_barometric_pressure_pa",
+      "inputs": {"altitude_m": 11000.0},
+      "expected": 22632.645891130,
+      "unit": "Pa",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent mpmath evaluation; agrees with USSA 1976 table 22,632.1 Pa within 0.0024%"
+    },
+    {
+      "id": "C05-T03",
+      "category": "conservation",
+      "function": "isothermal_barometric_pressure_pa",
+      "inputs": {"altitude_m": 8434.660310508, "p0_pa": 101325.0, "temperature_k": 288.15},
+      "expected": 37275.468222112,
+      "unit": "Pa",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact identity P(H) = P0 / e"
+    },
+    {
+      "id": "C05-T04",
+      "category": "normal",
+      "function": "absorbed_solar_flux_w_m2",
+      "inputs": {"solar_irradiance_w_m2": 1360.8, "planetary_albedo": 0.294},
+      "expected": 240.1812,
+      "unit": "W m^-2",
+      "rel_tol": 1e-12,
+      "abs_tol": 0.0,
+      "reference_basis": "Exact decimal evaluation 0.25 * 1360.8 * 0.706"
+    },
+    {
+      "id": "C05-T05",
+      "category": "normal",
+      "function": "effective_radiating_temperature_k",
+      "inputs": {"solar_irradiance_w_m2": 1360.8, "planetary_albedo": 0.294},
+      "expected": 255.112546839,
+      "unit": "K",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath (240.1812 / 5.670374419e-8)^0.25"
+    },
+    {
+      "id": "C05-T06",
+      "category": "boundary",
+      "function": "single_layer_greenhouse_surface_temp_k",
+      "inputs": {"solar_irradiance_w_m2": 1360.8, "planetary_albedo": 0.294, "lw_emissivity": 0.0},
+      "expected": 255.112546839,
+      "unit": "K",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Zero longwave emissivity recovers exact no-atmosphere T_eff"
+    },
+    {
+      "id": "C05-T07",
+      "category": "normal",
+      "function": "single_layer_greenhouse_surface_temp_k",
+      "inputs": {"solar_irradiance_w_m2": 1360.8, "planetary_albedo": 0.294, "lw_emissivity": 0.77},
+      "expected": 288.079954309,
+      "unit": "K",
+      "rel_tol": 1e-11,
+      "abs_tol": 0.0,
+      "reference_basis": "Independent 30-digit mpmath T_eff * (2 / 1.23)^0.25"
+    },
+    {
+      "id": "C05-T08",
+      "category": "normal",
+      "function": "climate_anomaly_summary",
+      "inputs": {"synthetic_linear_series": "14.0 + 0.02*i for i in range(40)", "baseline_start": 0, "baseline_end": 30},
+      "target_field": "linear_trend_c_per_decade",
+      "expected": 0.20,
+      "unit": "degC per decade",
+      "rel_tol": 0.0,
+      "abs_tol": 1e-12,
+      "reference_basis": "Exact OLS recovery of synthetic +0.02 C/yr trend"
+    },
+    {
+      "id": "C05-T09",
+      "category": "boundary",
+      "function": "effective_radiating_temperature_k",
+      "inputs": {"solar_irradiance_w_m2": 1360.8, "planetary_albedo": 1.0},
+      "expected": 0.0,
+      "unit": "K",
+      "rel_tol": 0.0,
+      "abs_tol": 0.0,
+      "reference_basis": "Perfectly reflecting planet (alpha=1) absorbs zero solar flux"
+    },
+    {
+      "id": "C05-T10",
+      "category": "invalid",
+      "function": "troposphere_barometric_pressure_pa",
+      "inputs": {"altitude_m": 15000.0},
+      "expected_exception": "ValueError",
+      "reference_basis": "Altitude above 11,000 m tropopause rejected for tropospheric lapse model"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Ilmu kebumian
 
 **Draft-active · Fundamental Sciences** — Geology, climate and Earth systems.
 
-This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). No implementation, dataset or reviewed release is available here.
+This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). Six preliminary research concepts are included in this material candidate; no reviewed release or dataset is asserted.
 
 ## Draft activation and integration
 
@@ -17,4 +17,4 @@ See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md)
 
 ## Mission 07 research preparation
 
-[Six proposed Earth Science concepts and integration gates](RESEARCH_PLAN.md). Gemini handoff received; material integration PR pending.
+[Six proposed Earth Science concepts and integration gates](RESEARCH_PLAN.md). Gemini handoff integrated as a material candidate awaiting owner approval. See [engineering integration evidence](evidence/mission-07-integration.md).
