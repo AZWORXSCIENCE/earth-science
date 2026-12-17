@@ -1,6 +1,6 @@
 # Mission 07 — Earth Science research readiness
 
-Reserved repository. Founder requested preparing the final Fundamental Sciences repository, not creating the Gemini prompt or conducting Deep Research. This is a scope proposal only; no activation, scientific content, data, code, workflows, license or release. Explicit activation approval and central registry change required before implementation.
+Founder-approved draft-only scope under [Decision 0004](https://github.com/AZWORXSCIENCE/science/blob/6a3fed786834901d25ef646458331cd5377fcde4/decisions/0004-fundamental-sciences-draft-activation.md); merged Core pinned at [Core 1.1.0](https://github.com/AZWORXSCIENCE/core/tree/e4df870760fdefb39745a0663983d85fba404466). The owner supplied the six-concept Gemini research handoff. Only scoped integration of those concepts, structural/computational validation and safe bounded educational models are authorized. All records remain L0 / NOASSERTION. No new Deep Research, release, license grant or independent scientific certification. Material PRs require separate owner merge approval.
 
 | Planned concept ID | English | Indonesian | Prerequisites |
 |---|---|---|---|
@@ -15,8 +15,8 @@ The six concepts target safe educational material and bounded local computation.
 
 - [Central Earth Science plan](https://github.com/AZWORXSCIENCE/science/blob/500315a538370fb9a79d3359f79139a31171b004/proposals/mission-07-earth-science.md)
 - [Earth Science inventory](https://github.com/AZWORXSCIENCE/science/blob/500315a538370fb9a79d3359f79139a31171b004/proposals/mission-07-earth-science-inventory.json)
-- [Core candidate 1.1.0](https://github.com/AZWORXSCIENCE/core/blob/1c6efa83f4371135c10834d5437e956d53298b07/contracts/concept.schema.v1.1.0.json) admits earth-science. prefix; pin the verified merged revision before integration.
+- [Historical Core candidate 1.1.0](https://github.com/AZWORXSCIENCE/core/blob/1c6efa83f4371135c10834d5437e956d53298b07/contracts/concept.schema.v1.1.0.json) admits earth-science. prefix; merged revision pinned: e4df870760fdefb39745a0663983d85fba404466.
 
 The prior five research scopes remain unchanged. Source provenance and actual reproducibility records are required for later materials. Human scientific and rights reviews remain deferred, not waived, on owner instruction.
 
-Next: owner requests dedicated Gemini prompt, runs research and supplies the output; separate activation approval, Core/central merges and scoped implementation PR remain gates. No prompt, research, curriculum, activation, release or license grant at this checkpoint.
+Next: scoped candidate implementation PR, structure/numerical tests and separate owner merge approval. No release or validation promotion.
